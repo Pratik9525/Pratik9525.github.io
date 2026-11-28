@@ -17,24 +17,24 @@ const imageUrls = [
   "/images/mongo.webp",
   "/images/mysql.webp",
   "/images/typescript.webp",
-  "/images/java.png",
-  "/images/docker.png",
-  "/images/springboot.png",
-  "/images/HELM.png",
-  "/images/helm1.png",
-  "/images/Kubernetes1.png",
+  "/images/java.avif",
+  "/images/docker.avif",
+  "/images/springboot.avif",
+  "/images/HELM.avif",
+  "/images/helm1.avif",
+  "/images/Kubernetes1.avif",
   "/images/next.webp",
   "/images/node.webp",
-  "/images/Ansible.png",
-  "/images/DataDog.png",
-  "/images/Firebase.png",
-  "/images/Flutter.png",
-  "/images/Grafana.png",
-  "/images/aws.png",
-  "/images/jenkins.png",
-  "/images/Terraform.png",
-  "/images/Prometheus.png",
-  "/images/python.png",
+  "/images/Ansible.avif",
+  "/images/DataDog.avif",
+  "/images/Firebase.avif",
+  "/images/Flutter.avif",
+  "/images/Grafana.avif",
+  "/images/aws.avif",
+  "/images/jenkins.avif",
+  "/images/Terraform.avif",
+  "/images/Prometheus.avif",
+  "/images/python.avif",
 ];
 const textures = imageUrls.map((url) => {
   const texture = textureLoader.load(url);
@@ -42,10 +42,11 @@ const textures = imageUrls.map((url) => {
   return texture;
 });
 
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
+const sphereGeometry = new THREE.SphereGeometry(1, 20, 20);
 
-const spheres = [...Array(30)].map(() => ({
+const spheres = [...Array(20)].map((_, index) => ({
   scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
+  materialIndex: index % imageUrls.length,
 }));
 
 type SphereProps = {
@@ -143,31 +144,27 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 }
 
 const TechStack = () => {
-  const [isActive, setIsActive] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const lowPowerDevice = useMemo(() => {
+    const memory = (navigator as Navigator & { deviceMemory?: number })
+      .deviceMemory;
+    return (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      navigator.hardwareConcurrency <= 4 ||
+      (memory !== undefined && memory <= 4)
+    );
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "150px 0px" },
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
   }, []);
   const materials = useMemo(() => {
     return textures.map(
@@ -186,11 +183,13 @@ const TechStack = () => {
   }, []);
 
   return (
-    <div className="techstack">
+    <div className="techstack" ref={containerRef}>
       <h2> My Tech Stack</h2>
 
       <Canvas
-        shadows
+        shadows={!lowPowerDevice}
+        dpr={[1, lowPowerDevice ? 1.15 : 1.5]}
+        frameloop={isVisible ? "always" : "never"}
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
@@ -202,18 +201,18 @@ const TechStack = () => {
           penumbra={1}
           angle={0.2}
           color="white"
-          castShadow
+          castShadow={!lowPowerDevice}
           shadow-mapSize={[512, 512]}
         />
         <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
-          <Pointer isActive={isActive} />
+        <Physics gravity={[0, 0, 0]} paused={!isVisible}>
+          <Pointer isActive={isVisible} />
           {spheres.map((props, i) => (
             <SphereGeo
               key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
-              isActive={isActive}
+              scale={props.scale}
+              material={materials[props.materialIndex]}
+              isActive={isVisible}
             />
           ))}
         </Physics>
@@ -222,9 +221,11 @@ const TechStack = () => {
           environmentIntensity={0.5}
           environmentRotation={[0, 4, 2]}
         />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
+        {!lowPowerDevice && (
+          <EffectComposer enableNormalPass={false}>
+            <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
+          </EffectComposer>
+        )}
       </Canvas>
     </div>
   );

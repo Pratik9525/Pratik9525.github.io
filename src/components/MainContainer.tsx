@@ -21,6 +21,41 @@ import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
 
+const DeferredTechStack = () => {
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" }
+    );
+    observer.observe(trigger);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!shouldLoad) {
+    return (
+      <div className="techstack techstack-placeholder" ref={triggerRef}>
+        <h2>My Tech Stack</h2>
+      </div>
+    );
+  }
+
+  return (
+    <Suspense fallback={<div className="techstack" />}>
+      <TechStack />
+    </Suspense>
+  );
+};
+
 const MainContainer = ({ children }: PropsWithChildren) => {
   const hasStarted = useRef(false);
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
@@ -28,11 +63,15 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   );
 
   useEffect(() => {
+    let resizeFrame = 0;
     const resizeHandler = () => {
-      setIsDesktopView(window.innerWidth > 1024);
-      if (document.fonts.status === "loaded") {
-        setSplitText();
-      }
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        setIsDesktopView(window.innerWidth > 1024);
+        if (document.fonts.status === "loaded") {
+          setSplitText();
+        }
+      });
     };
     resizeHandler();
     if (!hasStarted.current) {
@@ -48,6 +87,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     }
     window.addEventListener("resize", resizeHandler);
     return () => {
+      cancelAnimationFrame(resizeFrame);
       window.removeEventListener("resize", resizeHandler);
     };
   }, []);
@@ -68,9 +108,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Certifications />
             <Work />
             {isDesktopView ? (
-              <Suspense fallback={<div>Loading....</div>}>
-                <TechStack />
-              </Suspense>
+              <DeferredTechStack />
             ) : (
               <TechStackMobile />
             )}
