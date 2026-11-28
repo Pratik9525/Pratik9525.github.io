@@ -47,6 +47,7 @@
 .what-box-in {
   flex-direction: column;
   height: 500px;
+  gap: 12px;
   margin-left: 200px;
   position: relative;
   display: flex;
@@ -59,6 +60,13 @@
   position: relative;
   padding:  48px 50px;
   box-sizing: border-box;
+  border: 1px dashed rgba(234, 229, 236, 0.34);
+  border-radius: 2px;
+}
+
+.what-content:hover,
+.what-content-active {
+  border-color: var(--accentColor);
 }
 
 .what-noTouch:hover,
@@ -333,7 +341,7 @@
   }
   .what-box-in {
     height: auto;
-    min-height: 450px;
+    min-height: 0;
     margin-left: 0;
     width: 100%;
   }
@@ -351,15 +359,20 @@
   }
   .what-noTouch:hover,
   .what-content-active {
-    min-height: 67%;
+    min-height: 0;
+    height: auto;
     padding: 20px 30px;
   }
 
   .what-noTouch:hover ~ .what-content,
   .what-box-in:hover .what-noTouch:not(:hover),
   .what-content.what-sibling {
-    min-height: 33%;
+    min-height: 170px;
     padding: 10px 30px;
+  }
+
+  .what-content-active .what-content-in {
+    overflow: visible;
   }
   .what-content h5 {
     font-size: 11px;
@@ -402,7 +415,7 @@
   .what-box-in {
     margin-left: 0px;
     height: auto;
-    min-height: 450px;
+    min-height: 0;
   }
   .what-content h5,
   .what-content-flex {
@@ -441,13 +454,14 @@
 }
 @media only screen and (max-width: 550px) {
   .whatIDO {
+    padding: 30px 0 35px;
     place-items: inherit;
     align-items: start;
     justify-content: left;
   }
   .what-box {
-    max-width: calc(100% - 25px);
-    margin: 0;
+    max-width: calc(100% - 30px);
+    margin: 0 auto;
   }
   .what-content {
     padding: 20px;

@@ -10,6 +10,11 @@ gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 
 const Navbar = () => {
   useEffect(() => {
+    if (window.innerWidth <= 1024) {
+      document.body.style.overflowY = "auto";
+      return;
+    }
+
     const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
@@ -23,23 +28,34 @@ const Navbar = () => {
     setSmoother(smoother);
 
     smoother.scrollTop(0);
-    smoother.paused(true);
+    smoother.paused(false);
 
     const links = document.querySelectorAll(".header ul a");
+    const linkHandlers = new Map<Element, (event: Event) => void>();
     links.forEach((elem) => {
       const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          const link = e.currentTarget as HTMLAnchorElement;
-          const section = link.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
+      const handleClick = (event: Event) => {
+        event.preventDefault();
+        const link = event.currentTarget as HTMLAnchorElement;
+        const section = link.getAttribute("data-href");
+        smoother.scrollTo(section, true, "top top");
+      };
+      linkHandlers.set(element, handleClick);
+      element.addEventListener("click", handleClick);
     });
-    window.addEventListener("resize", () => {
+
+    const handleResize = () => {
       ScrollSmoother.refresh(true);
-    });
+    };
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      linkHandlers.forEach((handler, element) => {
+        element.removeEventListener("click", handler);
+      });
+      window.removeEventListener("resize", handleResize);
+      smoother.kill();
+    };
   }, []);
   return (
     <>

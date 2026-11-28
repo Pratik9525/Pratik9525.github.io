@@ -1,0 +1,251 @@
+.certifications-section {
+  position: relative;
+  margin: 140px auto 180px;
+}
+
+.certifications-header {
+  max-width: 780px;
+  margin-bottom: 56px;
+}
+
+.certifications-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--accentColor);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.certifications-eyebrow svg {
+  font-size: 19px;
+}
+
+.certifications-header h2 {
+  margin: 0;
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+}
+
+.certifications-header h2 span {
+  color: var(--accentColor);
+}
+
+.certifications-intro {
+  max-width: 690px;
+  margin: 26px 0 0;
+  color: rgba(234, 229, 236, 0.68);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.certification-card {
+  position: relative;
+  display: flex;
+  min-height: 420px;
+  padding: 28px;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(94, 234, 212, 0.13), transparent 34%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.certification-card:hover {
+  border-color: rgba(94, 234, 212, 0.48);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+  transform: translateY(-6px);
+}
+
+.certification-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.certification-number {
+  color: rgba(234, 229, 236, 0.35);
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.certification-aws {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin-left: auto;
+  place-items: center;
+  border: 1px solid rgba(255, 153, 0, 0.3);
+  border-radius: 15px;
+  color: #ff9900;
+  background: rgba(255, 153, 0, 0.08);
+  font-size: 32px;
+}
+
+.certification-level {
+  padding: 7px 11px;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  border-radius: 999px;
+  color: var(--accentColor);
+  background: rgba(94, 234, 212, 0.07);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.certification-content {
+  margin: 54px 0 36px;
+}
+
+.certification-provider {
+  margin: 0 0 12px;
+  color: rgba(234, 229, 236, 0.52);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.certification-content h3 {
+  max-width: 520px;
+  margin: 0;
+  font-size: clamp(25px, 2.5vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.certification-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: auto 0 25px;
+}
+
+.certification-dates div {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.certification-dates dt {
+  margin-bottom: 4px;
+  color: rgba(234, 229, 236, 0.45);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.certification-dates dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.certification-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 17px;
+  border-radius: 12px;
+  color: #07100f;
+  background: var(--accentColor);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.certification-link:hover {
+  color: #07100f;
+  background: #99f6e4;
+  transform: translateY(-2px);
+}
+
+.certification-link svg {
+  font-size: 20px;
+}
+
+@media (max-width: 900px) {
+  .certifications-section {
+    margin: 90px auto 110px;
+  }
+
+  .certifications-header {
+    margin-bottom: 36px;
+  }
+
+  .certifications-header h2 {
+    font-size: clamp(42px, 11vw, 64px);
+    letter-spacing: -2px;
+  }
+
+  .certifications-intro {
+    font-size: 16px;
+  }
+
+  .certifications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certification-card {
+    min-height: 390px;
+    padding: 22px;
+  }
+
+  .certification-content {
+    margin: 42px 0 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .certifications-section {
+    margin: 70px auto 80px;
+  }
+
+  .certifications-header {
+    margin-bottom: 28px;
+  }
+
+  .certifications-header h2 {
+    font-size: clamp(38px, 11vw, 50px);
+    line-height: 1;
+  }
+
+  .certification-card {
+    min-height: 360px;
+  }
+
+  .certification-card-top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .certification-aws {
+    margin-left: auto;
+  }
+
+  .certification-level {
+    order: 3;
+    margin-left: 28px;
+  }
+
+  .certification-dates {
+    grid-template-columns: 1fr;
+  }
+}

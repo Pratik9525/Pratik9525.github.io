@@ -238,6 +238,7 @@
     font-size: 45px;
     line-height: 45px;
     margin-top: 0px;
+    margin-bottom: 55px;
   }
 
   .career-info-in {
@@ -254,11 +255,15 @@
   }
 
   .career-section {
-    padding-top: 90px;
-    margin-top: -70px;
+    padding: 65px 0 35px;
+    margin-top: 0;
 
     align-items: start;
     place-items: inherit;
     justify-content: left;
+  }
+
+  .career-info-box {
+    margin-bottom: 52px;
   }
 }

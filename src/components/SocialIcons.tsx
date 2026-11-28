@@ -71,7 +71,7 @@ const SocialIcons = () => {
       </div>
       <a
         className="resume-button"
-        href="https://drive.google.com/file/d/1WoMJQhr0qnC0NlooHLhMXLpsPc9s3zKZ/view?usp=sharing"
+        href="https://drive.google.com/file/d/1xsu8IuxxsKdehUw_5IVqtbk_l96dBdNX/view?usp=drive_link"
         target="_blank"
         rel="noreferrer"
       >
